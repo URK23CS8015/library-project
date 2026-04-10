@@ -1,0 +1,133 @@
+/* keyframes: Shifting vibrant gradient (Subtle deep tones for dark background) */
+@keyframes backgroundShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* keyframes: Premium 'breathing' glow for active cards */
+@keyframes cardBreathingGlow {
+    0% { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    50% { box-shadow: 0 10px 45px rgba(255, 255, 255, 0.15); } 
+    100% { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+}
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #334155; /* Keeps text inside white cards readable */
+    
+    /* PROFESSIONAL TRIPLE-LAYER BACKGROUND (Dark Library Edition) */
+    background-image: 
+        /* Layer 1: Animated Gradient (Deep, subtle movement) */
+        linear-gradient(-45deg, rgba(79, 70, 229, 0.15), rgba(16, 185, 129, 0.15), rgba(245, 158, 11, 0.15)),
+        
+        /* Layer 2: Darkening Overlay (Makes the white glass cards POP) */
+        linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)),
+        
+        /* Layer 3: Classic Library Bookshelf Aisle (Matches your screenshot) */
+        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2000&auto=format&fit=crop');
+    
+    background-size: 400% 400%, 100% 100%, cover;
+    background-position: 0% 50%, center, center;
+    background-attachment: fixed, fixed, fixed;
+    animation: backgroundShift 20s ease infinite;
+}
+
+/* Navbar */
+.navbar-brand {
+    letter-spacing: -0.5px;
+    font-weight: 600;
+    color: #ffffff; /* Make brand text white to contrast with dark background */
+}
+
+/* Stat Cards - High-End Glassmorphism + Breathing Glow */
+.stat-card {
+    background-color: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(16px) saturate(120%); 
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.6); 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    animation: cardBreathingGlow 8s ease infinite; 
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    background-color: rgba(255, 255, 255, 0.95); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: none; 
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Custom Colors */
+.bg-primary-light { background-color: rgba(224, 231, 255, 0.9); color: #4338ca; }
+.bg-success-light { background-color: rgba(220, 252, 231, 0.9); color: #15803d; }
+.bg-danger-light  { background-color: rgba(254, 226, 226, 0.9); color: #b91c1c; }
+.bg-warning-light { background-color: rgba(254, 243, 199, 0.9); color: #b45309; }
+
+.bg-indigo { background-color: #4338ca !important; }
+
+/* Buttons */
+.btn-indigo  { background-color: #4f46e5; color: #ffffff; border: none; }
+.btn-emerald { background-color: #10b981; color: #ffffff; border: none; }
+.btn-amber   { background-color: #f59e0b; color: #ffffff; border: none; }
+.btn-slate   { background-color: #475569; color: #ffffff; border: none; }
+
+.btn:hover { 
+    opacity: 0.98; 
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4); 
+}
+
+/* Book Cards - Refined Glass Effect */
+.book-card {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.badge-available { 
+    background-color: #d1fae5; 
+    color: #065f46; 
+    padding: 5px 10px; 
+    border-radius: 6px; 
+    font-weight: 500;
+}
+
+.badge-issued { 
+    background-color: #fee2e2; 
+    color: #991b1b; 
+    padding: 5px 10px; 
+    border-radius: 6px; 
+    font-weight: 500;
+}
+
+/* AI Response Box - Maximum Clarity + Floating Glow */
+#ai-response-box {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px); 
+    border-left: 4px solid #f59e0b;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}

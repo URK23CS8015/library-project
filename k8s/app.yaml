@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-app
+  namespace: library-management
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: library-app
+  template:
+    metadata:
+      labels:
+        app: library-app
+    spec:
+      containers:
+      - name: library-app
+        # Make sure this image is available on your cluster (e.g. pushed to DockerHub)
+        image: library-app:latest 
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: library-config
+        - secretRef:
+            name: library-secret
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: library-service
+  namespace: library-management
+spec:
+  type: LoadBalancer # Will provision a cloud LB if supported, otherwise NodePort
+  selector:
+    app: library-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000

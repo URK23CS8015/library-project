@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: library-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Override the MONGO_URI from .env to point to the local network 'mongo' service
+      - MONGO_URI=mongodb://mongo:27017/LibraryDB
+      - PORT=3000
+    env_file:
+      - .env
+    depends_on:
+      mongo:
+        condition: service_started
+    networks:
+      - library-network
+
+  mongo:
+    image: mongo:6-jammy
+    container_name: library-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - library-network
+
+networks:
+  library-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    name: library-mongo-data

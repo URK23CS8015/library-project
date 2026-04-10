@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: library-management
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: library-config
+  namespace: library-management
+data:
+  PORT: "3000"
+  DAILY_FINE_RATE: "1"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: library-secret
+  namespace: library-management
+type: Opaque
+stringData:
+  # Using the cluster-internal mongo service DNS
+  MONGO_URI: "mongodb://mongo-service:27017/LibraryDB"
+  # IMPORTANT: Replace with actual Gemini API Key before deploying
+  AI_API_KEY: "replace_with_your_gemini_api_key"
